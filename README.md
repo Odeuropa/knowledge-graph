@@ -23,6 +23,8 @@ Create the GraphDB repository
     pip install -r scripts/requirements.txt
     python3 scripts/create_repo.py
 
+Configure `scripts/config.yaml` (copy `scripts/config.yaml.example`)
+
 Upload vocabularies
 
     python3 scripts/load_vocabularies.py
