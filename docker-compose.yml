@@ -1,13 +1,11 @@
 services:
   graphdb:
     container_name: odeuropa_graphdb
-    image: ontotext/graphdb:11.5.0
+    image: ontotext/graphdb:12.0.0
     restart: unless-stopped
     environment:
       GDB_JAVA_OPTS: >-
         -Xmx32g -Xms32g
-        -Dgraphdb.home=/opt/graphdb/home
-        -Dgraphdb.workbench.importDirectory=/opt/graphdb/home/graphdb-import
         -Dgraphdb.workbench.cors.enable=true
         -Dgraphdb.stats.default=DISABLED
         -DenablePredicateList=true
@@ -22,5 +20,7 @@ services:
     ports:
       - 7200:7200
     volumes:
-      - ./graphdb-data:/opt/graphdb/home
-      - ./dump:/opt/graphdb/home/graphdb-import
+      - ./graphdb-data/data:/var/lib/graphdb/data
+      - ./graphdb-data/work:/var/lib/graphdb/work
+      - ./graphdb-data/logs:/var/log/graphdb
+      - ./dump:/var/lib/graphdb/imports
