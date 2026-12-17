@@ -39,6 +39,7 @@ def create_repo(config):
         # return
 
     run_query_file('graphdb/connector.rq', 'connector to Lucene ready', headers)
+    run_query_file('graphdb/autocomplete.rq', 'autocomplete index enabled', headers)
 
     print('done')
 
