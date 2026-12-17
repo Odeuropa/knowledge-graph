@@ -4,6 +4,23 @@ import requests
 from db_utils import base, get_auth, repo
 
 
+def run_query_file(path, success_message, headers):
+    with open(path, 'r') as f:
+        query = f.read()
+
+    response = requests.post(
+        f'{base}/repositories/{repo}/statements',
+        data=query,
+        headers={**headers, 'Content-Type': 'application/sparql-update'}
+    )
+
+    if response.status_code in (200, 204):
+        print(success_message)
+    else:
+        print(response.status_code)
+        print(response.content)
+
+
 def create_repo(config):
     headers = {'Authorization': get_auth()}
 
@@ -21,19 +38,7 @@ def create_repo(config):
 
         # return
 
-    with open('graphdb/connector.rq', 'r') as f:
-        connector_query = f.read()
-
-    params = {
-        'query': connector_query
-    }
-    response = requests.get(f'{base}/repositories/{repo}/statements', params=params, headers=headers)
-
-    if response.status_code == 200:
-        print('connector to Lucene ready')
-    else:
-        print(response.status_code)
-        print(response.content)
+    run_query_file('graphdb/connector.rq', 'connector to Lucene ready', headers)
 
     print('done')
 
