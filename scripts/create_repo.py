@@ -13,7 +13,7 @@ def create_repo(config):
 
     response = requests.post(f'{base}/rest/repositories', headers=headers, files=files)
 
-    if response.status_code == 200:
+    if response.status_code in (200, 201):
         print('repository created')
     else:
         print(response.status_code)
