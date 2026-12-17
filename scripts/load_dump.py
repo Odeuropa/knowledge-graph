@@ -10,7 +10,6 @@ from db_utils import base, get_auth
 BASE_GRAPH = 'http://data.odeuropa.eu'
 
 ROOT = './dump'
-INTERNAL_ROOT = '/opt/graphdb/home/graphdb-import'
 
 C_TYPE = {
     'rdf': 'application/rdf+xml',

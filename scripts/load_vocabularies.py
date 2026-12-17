@@ -10,7 +10,6 @@ VOCAB_GRAPH = path.join(BASE_GRAPH, 'vocabulary')
 
 ROOT = './dump'
 VOCAB = path.join(ROOT, 'vocabularies', 'vocabularies')
-INTERNAL_ROOT = '/opt/graphdb/home/graphdb-import'
 
 C_TYPE = {
     'rdf': 'application/rdf+xml',
