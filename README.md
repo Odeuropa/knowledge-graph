@@ -12,21 +12,11 @@ Series of scripts, procedures and dumps for deploying the EOKG on GraphDB and Do
 
 ## GraphDB
 
-Download the latest version of GraphDB free by registering on the [product website](https://www.ontotext.com/products/graphdb/graphdb-free/). Place the obtained zip in the `graphdb` folder.
-We will use version 10.1.1.
-
-If you have the new Mac M1, run:
-
-    export DOCKER_DEFAULT_PLATFORM=linux/amd64  
-
+GraphDB runs from the official Docker image (see `docker-compose.yml`). Request the free license on the [Graphwise website](https://graphwise.ai/components/graphdb/#form) and place it in `graphdb-data/work/graphdb.license`.
 
 Then, run:
 
-    make free VERSION=10.1.1 -f graphdb/Makefile
-
-    docker-compose up -d
-
-> For more details look at the [graphdb-docker](https://github.com/Ontotext-AD/graphdb-docker#building-a-docker-image-based-on-the-free-edition) repository.
+    docker compose up -d
 
 Create the GraphDB repository
 
