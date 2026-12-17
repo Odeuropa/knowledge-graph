@@ -132,8 +132,7 @@ Running the following script (requires NodeJS installed)
     npx list2dereference graphdb/config.yml
 
 2 files will be produced:
-- data.odeuropa.org.conf is the configuration file for Apache and saved in `/etc/apache2/sites-available/`
-- script_graphdb.sh should be run inside the Docker container using `docker exec -it odeuropa_graphdb bash`
+- data.odeuropa.org.conf is the configuration file for the web server
 
 > This procedure should be repeated when new base paths for dereferencing are needed
 
